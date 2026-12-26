@@ -8,7 +8,7 @@ input,select,textarea{width:100%;padding:12px;margin:6px 0;border-radius:12px;bo
 .tab{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.tab button{margin:0;border-radius:16px;padding:10px 4px;font-size:12px}.reddot:empty{display:none}.active{background:#111!important;color:#fff!important}
 .stat{background:linear-gradient(135deg,#111,#333);color:#fff;padding:18px;border-radius:20px;text-align:center;margin-bottom:12px;font-size:13px}.stat b{color:#FF820D}.reddot{background:#d92d20;color:#fff;border-radius:20px;padding:2px 7px;font-size:11px}
 .chatbox{border:1px solid #eee;border-radius:14px;padding:10px;margin-top:10px;background:#fafafa}.msg{padding:8px 12px;border-radius:14px;margin:5px 0;max-width:85%}.me{background:#111;color:#fff;margin-left:auto}.them{background:#eee}.preview{width:100%;max-height:200px;object-fit:cover;border-radius:12px;display:none;margin-top:8px}
-.steps{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}.step{background:#f3f4f6;color:#111}.step:disabled{opacity:.4}.line{display:flex;gap:10px;align-items:center;margin:8px 0}.line img{width:60px;height:60px;border-radius:12px;object-fit:cover}.th{display:inline-block;position:relative;margin:5px}.th img{width:56px;height:56px;border-radius:10px;object-fit:cover}.th button{position:absolute;top:-6px;right:-6px;width:22px;height:22px;padding:0;margin:0;background:#d92d20;color:#fff}.badge2{background:#dcf7e3;color:#0b7a31;font-weight:800;border-radius:6px;font-size:12px;padding:2px 7px}s{color:#9ca3af;margin-right:6px}</style></head>
+.steps{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}.step{background:#f3f4f6;color:#111}.step:disabled{opacity:.4}.line{display:flex;gap:10px;align-items:center;margin:8px 0}.line img{width:60px;height:60px;border-radius:12px;object-fit:cover}.th{display:inline-block;position:relative;margin:5px}.th img{width:56px;height:56px;border-radius:10px;object-fit:cover}.th button{position:absolute;top:-6px;right:-6px;width:22px;height:22px;padding:0;margin:0;background:#d92d20;color:#fff}.badge2{background:#dcf7e3;color:#0b7a31;font-weight:800;border-radius:6px;font-size:12px;padding:2px 7px}s{color:#9ca3af;margin-right:6px}.errnote{color:#d92d20;font-size:13px;margin:6px 0 0}</style></head>
 <body><div class="top"><img src="logo.jpg" class="logo" alt="Needsgram"><span>ADMIN</span></div>
 <div id="loginBox"><input id="adminEmail" type="email" placeholder="Admin Email"><input id="adminPass" type="password" placeholder="Admin Password"><button class="btn" onclick="adminLogin()">Sign in as admin</button><p id="adminMsg" style="color:#d92d20"></p></div>
 <div id="adminBox" class="hidden"><div class="stat">Registered members<b id="memberCount" style="font-size:28px;display:block">0</b></div>
@@ -18,7 +18,7 @@ input,select,textarea{width:100%;padding:12px;margin:6px 0;border-radius:12px;bo
 <div id="feeTab" class="hidden"><h3>🚚 Waiting for delivery fee</h3><div id="feeList"></div><h3>📋 Fees already sent</h3><div id="feeRec"></div></div>
 <div id="ordersTab"><h3>📦 Orders: <span id="count">0</span></h3><div id="orders"></div><div id="cancelled"></div></div>
 <div id="doneTab" class="hidden"><h3>✅ Completed Orders</h3><div id="done"></div></div>
-<div id="setTab" class="hidden"><h3>📞 Customer Service Number</h3><div class="box">Current: <b id="curService">-</b><input id="setService" placeholder="e.g 0803..."><button class="btn" onclick="saveService()">Publish number</button></div><h3>🏦 Payment Account</h3><div class="box">Current: <b id="curPay">-</b><input id="setBank" placeholder="Bank name"><input id="setAcc" inputmode="numeric" placeholder="Account number"><input id="setAccName" placeholder="Account name"><button class="btn" onclick="savePayment()">Publish account</button></div></div>
+<div id="setTab" class="hidden"><h3>📞 Customer Service Number</h3><div class="box">Current: <b id="curService">-</b><input id="setService" placeholder="e.g 0803..."><button class="btn" onclick="saveService()">Publish number</button><p id="setStatus" class="errnote"></p></div><h3>🏦 Payment Account</h3><div class="box">Current: <b id="curPay">-</b><input id="setBank" placeholder="Bank name"><input id="setAcc" inputmode="numeric" placeholder="Account number"><input id="setAccName" placeholder="Account name"><button class="btn" onclick="savePayment()">Publish account</button></div></div>
 <button class="btn2" onclick="adminLogout()">Logout</button></div>
 <script>
 const API_BASE = 'https://needsgram-api.imamabdulsamad3.workers.dev';
@@ -127,7 +127,10 @@ async function loadSettings(){
     const n=data.serviceNumber||'';
     $('setService').value=n;$('curService').innerText=n||'Not set';
     if(typeof data.memberCount==='number')$('memberCount').innerText=data.memberCount;
-  }catch(e){}
+    $('setStatus').innerText='';
+  }catch(e){
+    $('setStatus').innerText='Settings API check: '+(e.status?`[${e.status}] `:'')+(e.message||'Could not load settings');
+  }
 }
 async function savePayment(){const bank=val('setBank'),acc=val('setAcc'),name=val('setAccName');if(!bank||!acc||!name){alert('Fill bank, account number and name');return;}await api('/api/admin/settings/payment',{method:'PUT',body:JSON.stringify({bank,acc,name})});await loadSettings();alert('Saved. Unpaid orders now show these bank details.');}
 async function saveService(){const n=val('setService');if(!n){alert('Enter the number');return;}await api('/api/admin/settings/service-number',{method:'PUT',body:JSON.stringify({serviceNumber:n})});await loadSettings();alert('Saved. The website now uses this number.');}
@@ -136,8 +139,16 @@ function loadAll(){
   loadAnn();loadProducts();loadOrders();loadRequests();loadSettings();
   if(!pollTimer)pollTimer=setInterval(()=>{if(getToken()){loadOrders();loadRequests();loadSettings();}},15000);
 }
-let LOCK=false;const locked=fn=>async()=>{if(LOCK)return;LOCK=true;try{await fn();}catch(e){alert(e.message||'Could not save. Check your internet and try again.');}finally{LOCK=false;}};
-addProduct=locked(addProduct);publishAnn=locked(publishAnn);saveBanner=locked(saveBanner);
+let LOCK=false;
+const locked=fn=>async(...args)=>{
+  if(LOCK)return;LOCK=true;
+  try{await fn(...args);}
+  catch(e){
+    if(e.status===401){alert('Session expired. Please log in again.');adminLogout();return;}
+    alert((e.status?`[${e.status}] `:'')+(e.message||'Could not save.'));
+  }finally{LOCK=false;}
+};
+addProduct=locked(addProduct);publishAnn=locked(publishAnn);saveBanner=locked(saveBanner);saveService=locked(saveService);savePayment=locked(savePayment);
 
 if(getToken()){$('loginBox').classList.add('hidden');$('adminBox').classList.remove('hidden');loadAll();}
 </script>

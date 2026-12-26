@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Needsgram</title><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
+<style>*{box-sizing:border-box;margin:0;padding:0;font-family:'Plus Jakarta Sans',Arial,sans-serif}body{background:#f3f4f6;color:#111;padding-bottom:140px}
+header{background:#000;position:sticky;top:0;z-index:20;padding:8px 14px 12px}.top{display:flex;align-items:center;justify-content:space-between}.logo{height:46px}
+.hbtn{background:none;border:0;color:#fff;font-size:22px;position:relative;margin-left:18px}.hbtn b{position:absolute;top:-6px;right:-10px;background:#FF820D;font-size:11px;padding:1px 6px;border-radius:20px}
+.sbar{display:flex;margin-top:8px;background:#fff;border-radius:12px;overflow:hidden;border:2px solid #FF820D}.sbar input{flex:1;min-width:0;border:0;outline:0;padding:12px;margin:0;border-radius:0;font-size:15px}.sbar button{border:0;background:#FF820D;padding:0 18px;font-size:18px}
+.loc{background:#1f1f1f;color:#ddd;font-size:12px;padding:7px 14px}
+.cats{display:flex;gap:8px;overflow:auto;padding:10px 14px;background:#fff;scrollbar-width:none}.cats button{border:1px solid #e5e7eb;background:#fff;padding:8px 15px;border-radius:20px;font-weight:700;font-size:13px;white-space:nowrap}.cats button.active{background:#111;color:#fff}
+.hero{margin:12px 14px;border-radius:22px;padding:26px 20px;color:#fff;background:radial-gradient(circle at 100% 0,#FFB36B,transparent 50%),linear-gradient(135deg,#FF820D,#E35400);box-shadow:0 12px 26px rgba(255,130,13,.3)}.hero h1{font-size:29px;line-height:1.15;font-weight:800}.hero p{margin:10px 0 16px;font-size:14px}.hero button{border:0;border-radius:30px;padding:11px 18px;font-weight:800;margin-right:8px;background:#111;color:#fff}.hero button+button{background:#fff;color:#111}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:0 14px}.tiles button{background:#fff;border:0;border-radius:16px;padding:12px 2px;font-size:12px;font-weight:700;box-shadow:0 2px 8px rgba(0,0,0,.05)}.tiles span{display:block;font-size:28px}
+.trust{display:flex;margin:12px 14px 0;background:#111;color:#fff;border-radius:16px;padding:12px 6px;font-size:11px;font-weight:700;text-align:center}.trust div{flex:1}
+.section{padding:0 14px}.head{display:flex;justify-content:space-between;align-items:center;margin:18px 0 10px}.head h2{font-size:18px}
+.row{display:flex;gap:10px;overflow:auto;padding-bottom:6px;scrollbar-width:none}.row .card{min-width:152px;max-width:152px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.browsing .promo{display:none}
+.card{background:#fff;border-radius:18px;overflow:hidden;position:relative;box-shadow:0 2px 10px rgba(0,0,0,.06);display:flex;flex-direction:column}.card img{width:100%;aspect-ratio:1;object-fit:cover}.card .p{padding:10px;display:flex;flex-direction:column;flex:1}.card h3{font-size:13px;font-weight:700;line-height:1.35;height:35px;overflow:hidden}.price{font-size:18px;font-weight:800;margin-top:6px}.old{font-size:12px;color:#9ca3af;text-decoration:line-through;margin-bottom:8px}.card button{margin-top:auto;border:0;border-radius:30px;padding:9px;background:#FF820D;font-weight:800}.disc{position:absolute;top:8px;left:8px;background:#d92d20;color:#fff;font-size:11px;font-weight:800;padding:3px 8px;border-radius:6px}
+input,select,textarea{width:100%;padding:13px;margin:6px 0;border:1px solid #e5e7eb;border-radius:12px;background:#fff;font-size:15px}.btn,.btn2{border:0;padding:14px;border-radius:30px;font-weight:800;width:100%}.btn{background:#FF820D;color:#111}.btn2{background:#111;color:#fff;margin-top:8px}
+.box{background:#fff;border-radius:18px;padding:16px;margin-bottom:12px;box-shadow:0 2px 12px rgba(0,0,0,.05)}.badge{background:#fff1e6;color:#b45500;padding:6px 10px;border-radius:20px;font-size:12px;font-weight:700}.small{font-size:13px;color:#6b7280}.orange{color:#b45500}.hidden{display:none}.reddot{background:#d92d20;color:#fff;border-radius:20px;padding:2px 8px;font-size:11px;font-weight:800}
+.chatbox{border:1px solid #eee;border-radius:14px;padding:10px;margin-top:10px;background:#fafafa}.msg{padding:8px 12px;border-radius:14px;margin:5px 0;max-width:85%}.me{background:#FF820D;margin-left:auto}.them{background:#fff;border:1px solid #eee}.statusBig{background:#fff7ed;border:1px solid #fdba74;padding:14px;border-radius:14px;text-align:center;font-weight:800;margin:10px 0}
+.bottomNav{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;justify-content:space-around;padding:8px 0 12px;box-shadow:0 -4px 20px rgba(0,0,0,.08);z-index:50}.bottomNav button{background:none;border:0;font-size:11px;font-weight:700;color:#9ca3af;display:flex;flex-direction:column;align-items:center}.bottomNav button.active{color:#FF820D}.bottomNav span{font-size:21px}
+#cartBar{position:fixed;bottom:74px;left:12px;right:12px;background:#111;color:#fff;padding:10px 10px 10px 18px;border-radius:30px;display:none;justify-content:space-between;align-items:center;z-index:40;box-shadow:0 8px 24px rgba(0,0,0,.3);font-weight:700}
+#toast{position:fixed;top:45%;left:50%;transform:translateX(-50%);background:#111;color:#fff;padding:12px 18px;border-radius:30px;opacity:0;pointer-events:none;transition:.2s;z-index:60;font-weight:700;white-space:nowrap}#toast.on{opacity:1}footer{text-align:center;color:#9ca3af;font-size:12px;padding:20px 14px}
+#annPopup{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.7);display:none;justify-content:center;align-items:center;z-index:999;padding:16px}
+#annPopup .pop{background:#fff;border-radius:18px;overflow:hidden;max-width:420px;width:100%;position:relative}
+#annPopup .closeBtn{position:absolute;top:8px;right:8px;background:#111;color:#fff;border:none;width:36px;height:36px;border-radius:50%;font-size:20px;font-weight:bold;cursor:pointer;z-index:2}
+#annPopup img{width:100%;max-height:300px;object-fit:cover;display:block}
+#annPopup .popBody{padding:16px}
+.waBtn{display:block;background:#25D366;color:#fff;text-align:center;padding:14px;border-radius:30px;font-weight:800;text-decoration:none;margin-top:10px}
+.bottomNav button{position:relative;min-width:56px}#navCount{position:absolute;top:-2px;right:6px;background:#FF820D;color:#fff;border-radius:20px;font-size:10px;padding:0 6px}#navCount:empty{display:none}#prodPopup{position:fixed;inset:0;background:rgba(0,0,0,.7);display:none;align-items:flex-end;z-index:998}.sheet{background:#fff;width:100%;max-height:92vh;overflow:auto;border-radius:22px 22px 0 0;position:relative}.x{position:absolute;top:10px;right:10px;width:36px;height:36px;border:0;border-radius:50%;background:#111;color:#fff;font-size:20px;z-index:2}.gal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory}.gal img{min-width:100%;aspect-ratio:1;object-fit:cover;scroll-snap-align:start}.pad{padding:16px}.pics{position:absolute;top:8px;right:8px;background:rgba(0,0,0,.6);color:#fff;font-size:11px;padding:2px 7px;border-radius:10px}#annPopupContent{max-height:65vh;overflow:auto}.line{display:flex;align-items:center;gap:10px;margin:6px 0;font-weight:700}.line img{width:52px;height:52px;border-radius:10px;object-fit:cover}.track{margin:10px 0}.track div{padding:10px 12px;border-radius:12px;background:#f3f4f6;color:#9ca3af;font-weight:700;margin:4px 0}.track .on{background:#e7f6ec;color:#147a38}.payinfo{background:#fff7ed;border:1px solid #fdba74;border-radius:14px;padding:14px;margin:10px 0}.payinfo small{display:block;color:#6b7280;margin-top:6px}.payinfo b{font-size:18px}.payinfo .acc{font-size:26px;letter-spacing:1px}.slides{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.slides .hero{flex:0 0 calc(100% - 28px);scroll-snap-align:center;min-height:200px}.hero.s2{background:linear-gradient(135deg,#0f9d58,#056b3a)}.hero.s3{background:linear-gradient(135deg,#6d28d9,#db2777)}
+.dots{display:flex;justify-content:center;gap:6px;margin:-2px 0 12px}.dots i{width:7px;height:7px;border-radius:9px;background:#d1d5db;transition:.3s}.dots i.on{width:22px;background:#FF820D}
+header{background:linear-gradient(180deg,#000 70%,#171717)}.tiles button{transition:transform .15s}.tiles button:active{transform:scale(.94)}.tiles span{width:52px;height:52px;line-height:52px;margin:0 auto 6px;border-radius:50%}.tiles button:nth-child(1) span{background:#fff1e0}.tiles button:nth-child(2) span{background:#e8f0ff}.tiles button:nth-child(3) span{background:#f0e9ff}.tiles button:nth-child(4) span{background:#e7f7e9}
+#dealsWrap{background:linear-gradient(135deg,#111,#3b1d05);margin:16px -14px 0;padding:2px 14px 12px}#dealsWrap h2{color:#fff}
+.head h2{border-left:5px solid #FF820D;padding-left:8px;line-height:1.2}
+.card{border-radius:20px;box-shadow:0 6px 18px rgba(17,17,17,.08);animation:rise .4s ease both;transition:transform .15s}.card:active{transform:scale(.97)}@keyframes rise{from{opacity:0;transform:translateY(12px)}}
+.card button,.btn{background:linear-gradient(135deg,#FF9A2E,#FF6F00);box-shadow:0 4px 12px rgba(255,130,13,.35)}
+.price{font-size:20px;color:#111}.old{font-size:13px}.disc,.badge2{background:#dcf7e3;color:#0b7a31;font-weight:800;border-radius:6px}.badge2{display:inline-block;font-size:12px;padding:2px 7px}
+.bottomNav button.active span{background:#fff1e6;border-radius:20px;padding:0 14px}
+.hero h1{white-space:pre-line}.hero.purple{background:linear-gradient(135deg,#6d28d9,#db2777)}.hero.green{background:linear-gradient(135deg,#0f9d58,#056b3a)}.hero.black{background:linear-gradient(135deg,#111,#3b1d05)}.slides{min-height:200px}</style>
+</head>
+<body>
+<header><div class="top"><img src="logo.jpg" class="logo" alt="Needsgram"><div><button class="hbtn" onclick="show('account')" aria-label="Account">👤</button><button class="hbtn" onclick="show('cart')" aria-label="Cart">🛒<b id="cartCountTop">0</b></button></div></div><div class="sbar"><input id="search" oninput="goHome();render()" placeholder="Search rice, shirts, phones..."><button onclick="goHome();render()" aria-label="Search">🔍</button></div></header><div class="loc">📍 Delivering in Kano State</div>
+<div class="cats"><button class="active" onclick="filterCat('all',this)">All</button><button onclick="filterCat('food',this)">🌾 Foodstuffs</button><button onclick="filterCat('wears',this)">👕 Wears</button><button onclick="filterCat('devices',this)">📱 Devices</button><button onclick="filterCat('groceries',this)">🛒 Groceries</button></div>
+<div id="homePage"><div class="promo"><div class="slides" id="slides"></div><div class="dots" id="dots"></div><div class="tiles"><button onclick="pick(1)"><span>🌾</span>Foodstuffs</button><button onclick="pick(2)"><span>👕</span>Wears</button><button onclick="pick(3)"><span>📱</span>Devices</button><button onclick="pick(4)"><span>🛒</span>Groceries</button></div><div class="trust"><div>🚚<br>Delivery fee shown first</div><div>🏦<br>Pay by bank transfer</div><div>📦<br>Track your order</div></div></div><div class="section"><div id="dealsWrap" class="promo"><div class="head"><h2>🔥 Today's Deals</h2></div><div class="row" id="deals"></div></div><div class="head"><h2 id="heading">All products</h2><span class="badge" onclick="show('orders')">📦 My Orders <span id="orderRedDot" class="reddot" style="display:none">● New</span></span></div><div class="grid" id="products"></div><div class="box" style="margin-top:14px"><h3>🛒 Request A Product</h3><p class="small">Can't find what you want? Request it, admin will find it for you.</p><input id="reqProduct" maxlength="250" placeholder="What product do you want? e.g iPhone 15"><input id="reqName" maxlength="90" placeholder="Your Name"><input id="reqPhone" maxlength="20" placeholder="Your Phone"><button class="btn" onclick="sendRequest()">Send Request</button></div></div></div>
+<div id="accountPage" class="section hidden" style="padding-top:14px"><div class="box"><h2>👤 My Account</h2><p id="accountEmail" class="small">Not logged in</p><button class="btn" onclick="show('orders')">📦 My Orders <span id="orderRedDot2" class="reddot" style="display:none">● New</span></button><button class="btn2" onclick="show('auth')">Login / Register</button><a id="waBtn" href="#" target="_blank" class="waBtn">💬 Customer Service - Chat On WhatsApp</a><p class="small" style="text-align:center;margin-top:8px">Tap to chat Needsgram Customer Service on WhatsApp directly.<br>Number: <b id="serviceNumAccount">Loading...</b></p><button class="btn2" onclick="logoutUser()" style="background:#eee;color:#111">Logout</button></div></div>
+<div id="authPage" class="section hidden" style="padding-top:14px"><div class="box"><h2 id="authTitle">Register</h2><p class="small">Register once, then you can order.</p><input id="regName" maxlength="90" placeholder="Full name"><input id="regPhone" type="tel" placeholder="Phone number"><input id="password" type="password" placeholder="Password (6 or more characters)"><input id="password2" type="password" placeholder="Confirm password"><button class="btn" id="authBtn" onclick="authSubmit()">Register</button><p id="authMsg" class="small" style="color:#d92d20"></p><button class="btn2" id="authSwitch" onclick="setAuthMode(!isLogin)">Already registered? Log in</button></div></div>
+<div id="cartPage" class="section hidden" style="padding-top:14px"><h2>Your Cart</h2><div id="cartItems"></div><div class="box"><h3>Delivery Details</h3><input id="custName" maxlength="90" placeholder="Full Name"><input id="custPhone" maxlength="25" placeholder="Phone"><textarea id="custAddress" maxlength="400" placeholder="Full Address"></textarea><input id="custArea" maxlength="150" placeholder="Area / Landmark e.g Sabon Gari, Near Stadium"><p><b>Goods Total: </b><span id="grandTotal" style="color:#FF820D;font-size:18px">₦0</span></p><p class="orange"><b>Delivery Fee: Calculating... Admin will send it to you in My Orders</b></p><p class="small">Admin will calculate delivery fee based on your area and send it to your order.</p><div class="box" style="background:#e8ffe8"><b>💳 Payment</b><br><span class="small">Place your order first. When your delivery fee is ready, open My Orders and tap Pay Now.</span></div><button class="btn" onclick="placeOrder()">Place Order</button><button class="btn2" onclick="show('home')">Continue Shopping</button></div><div class="box"><h3>🔒 Shop with confidence</h3><p>✅ You pay only after we send your total, including delivery.</p><p>✅ Pay only into the account shown after you tap Pay Now.</p><p>✅ Track your order until it reaches you, and chat with us about it.</p><p>✅ If we can’t deliver your order, we’ll refund you in full.</p><p class="small">Needsgram, Kano</p></div></div>
+<div id="ordersPage" class="section hidden" style="padding-top:14px"><h2>📦 My Orders</h2><p class="small">Track each order and chat with us. A red dot means something new.</p><div id="myOrders"></div></div>
+<footer>Needsgram · Kano State<br>All your needs, one message away</footer><div id="toast"></div>
+<div id="prodPopup"><div class="sheet"><button class="x" onclick="closeProd()">×</button><div id="prodBody"></div></div></div>
+<div id="annPopup"><div class="pop"><button class="closeBtn" onclick="closeAnnPopup()">×</button><div id="annPopupContent"></div><div class="popBody"><button class="btn" onclick="closeAnnPopup()">Shop Now</button></div></div></div>
+<div id="cartBar"><span id="cartBarText">0 items</span><button onclick="show('cart')" style="background:#FF820D;color:#fff;border:none;padding:9px 16px;border-radius:20px;font-weight:800">View Cart →</button></div>
+<div class="bottomNav"><button id="navShop" class="active" onclick="show('home')"><span>🛍️</span>Shop</button><button id="navCart" onclick="show('cart')"><span>🛒</span>Cart<b id="navCount"></b></button><button id="navOrders" onclick="show('orders')"><span>📦</span>Orders</button><button id="navAccount" onclick="show('account')"><span>👤</span>Account</button></div>
+<script>
+const API_BASE = 'https://needsgram-api.imamabdulsamad3.workers.dev';
+const TOKEN_KEY = 'ng_customer_token';
+const USER_KEY = 'ng_customer_user';
+const gid = i => document.getElementById(i);
+const getToken = () => localStorage.getItem(TOKEN_KEY) || '';
+const getUser = () => { try { return JSON.parse(localStorage.getItem(USER_KEY) || 'null'); } catch { return null; } };
+const setSession = (token, user) => {
+  if (token) localStorage.setItem(TOKEN_KEY, token); else localStorage.removeItem(TOKEN_KEY);
+  if (user) localStorage.setItem(USER_KEY, JSON.stringify(user)); else localStorage.removeItem(USER_KEY);
+};
+const member = () => !!(getToken() && getUser());
+
+async function api(path, opts = {}) {
+  const headers = { 'Content-Type': 'application/json', ...(opts.headers || {}) };
+  const t = getToken();
+  if (t) headers.Authorization = 'Bearer ' + t;
+  const res = await fetch(API_BASE + path, { ...opts, headers });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw Object.assign(new Error(data.error || data.message || 'Request failed'), { status: res.status, data });
+  return data;
+}
+
+let isLogin = false, authBusy = false;
+function phoneKey(p){let d=p.replace(/\D/g,'');if(d.startsWith('0'))d='234'+d.slice(1);return /^234\d{10}$/.test(d)?d:null;}
+function setAuthMode(login){isLogin=login;['regName','password2'].forEach(i=>gid(i).classList.toggle('hidden',login));gid('authTitle').textContent=gid('authBtn').textContent=login?'Log in':'Register';gid('authSwitch').textContent=login?'New here? Register':'Already registered? Log in';gid('authMsg').textContent='';}
+function needLogin(t){show('auth');setAuthMode(isLogin);gid('authMsg').textContent=t;}
+function prefill(){const u=getUser();if(!u)return;const n=gid('custName'),p=gid('custPhone');if(!n.value)n.value=u.name||'';if(!p.value)p.value=u.phone||'';}
+const safe=v=>JSON.parse(JSON.stringify(v??null),(k,x)=>typeof x==='string'?x.replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'):x);
+function paint(id,html){const el=document.getElementById(id),keep={},f=document.activeElement&&document.activeElement.id;el.querySelectorAll('input[id]').forEach(i=>keep[i.id]=i.value);el.innerHTML=html;for(const k in keep){const i=document.getElementById(k);if(i)i.value=keep[k];}if(f){const i=document.getElementById(f);if(i)i.focus();}}
+
+let products=[], cart=JSON.parse(localStorage.getItem('cart')||'[]'), currentCat='all', currentAnn=null, busy=false, orders=[], chats={}, lastAnn='', pollTimer=null;
+
+function applyServiceNumber(n){
+  const cleanNum = String(n || '');
+  gid('serviceNumAccount').innerText = cleanNum || 'Not set yet';
+  let clean = cleanNum.replace(/[^0-9]/g, '');
+  if (clean.startsWith('0')) clean = '234' + clean.slice(1);
+  gid('waBtn').href = 'https://wa.me/' + clean + '?text=' + encodeURIComponent('Hello Needsgram, I need help with my order');
+}
+
+async function syncBootstrap(){
+  try {
+    const data = await api('/api/bootstrap');
+    const list = Array.isArray(data.products) ? data.products : Object.entries(data.products || {}).map(([id,o])=>({id,...o}));
+    products = safe(list) || [];
+    const kept = cart.map(c=>products.find(x=>String(x.id)==String(c.id))).filter(Boolean);
+    const gone = kept.length < cart.length;
+    cart = kept;
+    updateCartUI();
+    if (!gid('cartPage').classList.contains('hidden')) renderCart();
+    if (gone) toast('Unavailable item removed from cart');
+    render();
+
+    const DEF = [
+      {title:'All your needs,\none message away.',text:'Foodstuffs, wears, devices and groceries in one place.',link:'all',color:'orange'},
+      {title:'Fresh looks\n& new gadgets ✨',text:'Wears and devices at clear prices.',link:'wears',color:'purple'}
+    ];
+    const banners = Array.isArray(data.banners) ? data.banners : Object.values(data.banners || {});
+    renderBanners(banners.length ? safe(banners) : DEF);
+
+    const anns = Array.isArray(data.announcements) ? data.announcements : Object.values(data.announcements || {});
+    const j = JSON.stringify(anns);
+    if (j !== lastAnn) {
+      lastAnn = j;
+      currentAnn = anns.length ? safe(anns) : null;
+      if (!currentAnn) closeAnnPopup();
+      else if (onHome()) showAnnPopup();
+    }
+    applyServiceNumber(data.serviceNumber || '');
+  } catch (e) {
+    // Keep existing UI if offline/polling fails
+  }
+}
+
+function setNav(p){document.getElementById('navCart').classList.toggle('active',p=='cart');document.getElementById('navShop').classList.toggle('active',p=='home');document.getElementById('navOrders').classList.toggle('active',p=='orders');document.getElementById('navAccount').classList.toggle('active',p=='account'||p=='auth');}
+const onHome=()=>!document.getElementById('homePage').classList.contains('hidden');
+function goHome(){if(!onHome())show('home',true);}
+function show(p,quiet){if(p=='cart')prefill();['homePage','accountPage','authPage','cartPage','ordersPage'].forEach(id=>document.getElementById(id).classList.add('hidden'));if(p=='home'){document.getElementById('homePage').classList.remove('hidden');if(!quiet)showAnnPopup();}if(p=='account'){document.getElementById('accountPage').classList.remove('hidden');updateAccount();}if(p=='auth')document.getElementById('authPage').classList.remove('hidden');if(p=='cart'){document.getElementById('cartPage').classList.remove('hidden');renderCart();}if(p=='orders'){document.getElementById('ordersPage').classList.remove('hidden');loadMyOrders(true);}setNav(p);updateCartUI();if(p=='orders')orders.filter(o=>o.hasNewAdminReply).forEach(o=>{o.hasNewAdminReply=false;api('/api/orders/'+encodeURIComponent(o.id)+'/read',{method:'POST'}).catch(()=>{});});window.scrollTo(0,0);}
+function updateAccount(){const u=getUser();gid('accountEmail').innerText=!member()?'Not logged in. Register to order.':(u.name||'')+(u.phone?' · '+u.phone:'');}
+function filterCat(c,btn){goHome();currentCat=c;document.querySelectorAll('.cats button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');render();}
+function card(p){const d=p.old>p.price?Math.round((1-p.price/p.old)*100):0;return `<div class="card">${d?`<span class="disc">-${d}%</span>`:''}<img src="${p.img}" alt="" onclick="openProd('${p.id}')">${p.count>1?`<span class="pics">📷 ${p.count}</span>`:''}<div class="p"><h3>${p.name}</h3><div class="price">₦${Number(p.price||0).toLocaleString()}</div><div class="old">${d?'₦'+Number(p.old||0).toLocaleString():'&nbsp;'}</div><button onclick="addToCart('${p.id}')">Add to Cart</button></div></div>`;}
+function render(){const q=document.getElementById('search').value.toLowerCase(),list=products.filter(p=>(currentCat=='all'||p.cat==currentCat)&&String(p.name).toLowerCase().includes(q));document.getElementById('homePage').classList.toggle('browsing',!!q||currentCat!='all');document.getElementById('heading').textContent=q?'Results for "'+q+'"':currentCat=='all'?'All products':currentCat=='food'?'Foodstuffs':currentCat[0].toUpperCase()+currentCat.slice(1);document.getElementById('products').innerHTML=list.map(card).join('')||'<p>No products here yet.</p>';const deals=products.filter(p=>p.old>p.price).slice(0,8);document.getElementById('dealsWrap').style.display=deals.length?'':'none';document.getElementById('deals').innerHTML=deals.map(card).join('');}
+function pick(i){document.querySelectorAll('.cats button')[i].click();window.scrollTo(0,0);}
+function toast(t){const e=document.getElementById('toast');e.textContent=t;e.classList.add('on');clearTimeout(e.timer);e.timer=setTimeout(()=>e.classList.remove('on'),1200);}
+function addToCart(id){const p=products.find(x=>String(x.id)==String(id));if(!p)return;cart.push(p);updateCartUI();toast('✓ Added to cart');}
+function updateCartUI(){try{localStorage.setItem('cart',JSON.stringify(cart.map(({id,name,price})=>({id,name,price}))));}catch(e){}document.getElementById('cartCountTop').innerText=cart.length;document.getElementById('navCount').textContent=cart.length||'';let bar=document.getElementById('cartBar');if(cart.length>0&&document.getElementById('cartPage').classList.contains('hidden')&&document.getElementById('authPage').classList.contains('hidden')){bar.style.display='flex';document.getElementById('cartBarText').innerText=cart.length+(cart.length==1?' item':' items')+' • ₦'+cart.reduce((a,b)=>a+Number(b.price||0),0).toLocaleString();}else bar.style.display='none';}
+function renderCart(){let sub=cart.reduce((a,b)=>a+Number(b.price||0),0);document.getElementById('cartItems').innerHTML=cart.map((p,i)=>`<div class="box"><b>${p.name}</b> ₦${Number(p.price||0).toLocaleString()} <button onclick="cart.splice(${i},1);updateCartUI();renderCart()" style="float:right;background:none;border:none;font-size:16px">✕</button></div>`).join('')||'<p>Cart empty</p>';document.getElementById('grandTotal').innerText='₦'+sub.toLocaleString();}
+
+async function authSubmit(){
+  const msg=gid('authMsg'),say=t=>msg.textContent=t,ph=phoneKey(gid('regPhone').value),pw=gid('password').value,name=gid('regName').value.trim();
+  say('');
+  if(!isLogin&&!name)return say('Enter your name.');
+  if(!ph)return say('Enter a valid phone number, e.g 08031234567.');
+  if(pw.length<6)return say('Password must be at least 6 characters.');
+  if(!isLogin&&pw!==gid('password2').value)return say('The two passwords do not match.');
+  if(authBusy)return;authBusy=true;
+  try{
+    const phone='0'+ph.slice(3);
+    const data = isLogin
+      ? await api('/api/auth/login',{method:'POST',body:JSON.stringify({phone,password:pw})})
+      : await api('/api/auth/register',{method:'POST',body:JSON.stringify({name,phone,password:pw})});
+    setSession(data.token, data.user || {name,phone});
+    gid('password').value=gid('password2').value='';
+    updateAccount();prefill();await loadMyOrders(true);
+    show(cart.length?'cart':'account');
+  }catch(e){
+    say(e.message || (isLogin?'Wrong phone number or password.':'Could not register. Try again.'));
+  }finally{authBusy=false;}
+}
+function logoutUser(){setSession('','');orders=[];chats={};['custName','custPhone','custAddress','custArea'].forEach(i=>gid(i).value='');updateAccount();renderOrdersList();show('home');}
+
+const goods=o=>o.lines?Object.values(o.lines).map(l=>`<div class="line"><img src="${l.img}"><span>${l.name} × ${l.qty}</span></div>`).join(''):`<b>${(o.items||[]).join(', ')}</b><br>`;
+const thumb=src=>new Promise(r=>{const im=new Image();im.onload=()=>{try{const c=document.createElement('canvas'),m=Math.min(im.width,im.height);c.width=c.height=120;c.getContext('2d').drawImage(im,(im.width-m)/2,(im.height-m)/2,m,m,0,0,120,120);r(c.toDataURL('image/jpeg',.6));}catch(e){r(src);}};im.onerror=()=>r('');im.src=src;});
+let popup=0;
+function openProd(id){const turn=++popup,p=products.find(x=>String(x.id)==String(id)),box=document.getElementById('prodPopup');if(!p)return;const draw=imgs=>{document.getElementById('prodBody').innerHTML=`<div class="gal">${imgs.map(i=>`<img src="${i}">`).join('')}</div><div class="pad">${imgs.length>1?`<p class="small">Swipe to see ${imgs.length} pictures</p>`:''}<h2>${p.name}</h2><div class="price">₦${Number(p.price||0).toLocaleString()}</div>${p.old>p.price?`<span class="old">₦${Number(p.old||0).toLocaleString()}</span> <span class="badge2">-${Math.round((1-p.price/p.old)*100)}%</span>`:''}<p style="white-space:pre-line;margin:8px 0">${p.desc||''}</p><button class="btn" onclick="addToCart('${p.id}');closeProd()">Add to Cart</button></div>`;};draw([p.img]);box.style.display='flex';if(p.count>1)api('/api/products/'+encodeURIComponent(id)+'/images').then(d=>{if(turn===popup&&Array.isArray(d.images))draw([p.img,...safe(d.images)]);}).catch(()=>{});}
+function closeProd(){popup++;document.getElementById('prodPopup').style.display='none';}
+
+async function placeOrder(){
+  if(busy)return;
+  if(!member()){needLogin('Register or log in to place your order.');return;}
+  const name=gid('custName').value.trim(),phone=gid('custPhone').value.trim(),addr=gid('custAddress').value.trim(),area=gid('custArea').value.trim();
+  if(!name||!phone||!addr||!area){alert('Fill all');return;}
+  if(cart.length==0){alert('Cart empty');return;}
+  busy=true;
+  try{
+    const L={};
+    for(const c of cart){if(L[c.id])L[c.id].qty++;else L[c.id]={id:c.id,name:c.name,price:c.price,qty:1,img:await thumb(c.img)};}
+    const sub=cart.reduce((a,b)=>a+Number(b.price||0),0);
+    await api('/api/orders',{method:'POST',body:JSON.stringify({lines:Object.values(L),customer:name,phone,address:addr,area,items:cart.map(c=>c.name),subtotal:sub})});
+    cart=[];updateCartUI();await loadMyOrders(true);show('orders');
+  }catch(e){alert(e.message||'Order not sent. Try again.');}
+  finally{busy=false;}
+}
+
+function stage(o){const box=t=>`<div class="statusBig">${t}</div>`;
+if(o.status=='Cancelled')return box('❌ Order Cancelled');
+if(o.paid){const S=['Order Processing','Order Getting Ready','Order On Dispatch','Order Delivered'],i=S.indexOf(o.status);return `<div class="track">${S.map((t,k)=>`<div class="${k<=i?'on':''}">${k<=i?'✅':'⚪'} ${t}</div>`).join('')}</div>`;}
+if(o.deliveryFee=='calculating')return box('⏳ Waiting for your delivery fee');
+if(o.paymentClaimed)return box('⏳ We are checking your payment');
+return box(`Total to pay: ₦${Number(o.total||0).toLocaleString()}<p class="small">Goods ₦${Number(o.subtotal||0).toLocaleString()} + delivery ₦${Number(o.deliveryFee||0).toLocaleString()}</p><button class="btn" onclick="openPay('${o.id}')">💳 Pay Now</button>`);}
+async function openPay(id){popup++;const o=orders.find(x=>String(x.id)==String(id));if(!o)return;const body=gid('prodBody');body.innerHTML='<div class="pad">Loading payment details...</div>';gid('prodPopup').style.display='flex';const d=o.payTo,t='₦'+Number(o.total||0).toLocaleString();body.innerHTML=!d||!d.acc?'<div class="pad"><h2>Payment details are not ready</h2><p>Please chat with us.</p></div>':`<div class="pad"><h2>Checkout</h2><p>Order total: <span class="price">${t}</span></p><div class="payinfo"><small>Bank</small><b>${d.bank}</b><small>Account number</small><b class="acc">${d.acc}</b><small>Account name</small><b>${d.name||''}</b></div><button class="btn2" onclick="copyAcc()">📋 Copy account number</button><p class="small" style="margin:10px 0">Send exactly ${t} and use your name as the description.</p><button class="btn" onclick="iPaid('${o.id}')">I Have Paid</button></div>`;}
+function copyAcc(){navigator.clipboard.writeText(document.querySelector('.payinfo .acc').textContent).then(()=>toast('Account number copied'));}
+async function iPaid(id){if(!confirm('Have you sent the money?'))return;try{await api('/api/orders/'+encodeURIComponent(id)+'/pay-claim',{method:'POST'});closeProd();await loadMyOrders(true);}catch(e){alert(e.message||'Could not send. Try again.');}}
+
+function renderOrdersList(){
+  const list=[...orders];
+  const anyNew=list.some(o=>o.hasNewAdminReply);
+  gid('orderRedDot').style.display=anyNew?'inline':'none';
+  const d2=gid('orderRedDot2');if(d2)d2.style.display=anyNew?'inline':'none';
+  const oc=o=>`<div class="box">${goods(o)}${stage(o)}Area: ${o.area} | Address: ${o.address}<br>Goods: ₦${Number(o.subtotal||0).toLocaleString()} | Delivery Fee: ${o.deliveryFee=='calculating'?'Calculating... Admin will send':'₦'+Number(o.deliveryFee||0).toLocaleString()} | Total: ₦${Number(o.total||0).toLocaleString()} ${o.hasNewAdminReply?'<br><span class="reddot" style="display:inline">● New update</span>':''}<br><div class="chatbox"><b>💬 Chat With Admin - Order Chat</b><div id="chat-${o.id}">Loading chat...</div><input id="chatIn-${o.id}" maxlength="900" placeholder="Type message to admin..."><button class="btn" onclick="sendChat('${o.id}')">Send To Admin</button></div></div>`;
+  const all=list.reverse(),done=all.filter(o=>o.status=='Order Delivered'&&o.paid);
+  paint('myOrders',(all.filter(o=>!done.includes(o)).map(oc).join('')||(member()?'<p>No active orders.</p>':'<div class="box"><p>Register or log in to order and track your orders.</p><button class="btn" onclick="show(\'auth\')">Register / Log in</button></div>'))+(done.length?'<h2 style="margin:16px 0 10px">✅ Completed Orders</h2>'+done.map(oc).join(''):''));
+  all.forEach(o=>{paintChat(o.id);loadChat(o.id);});
+}
+
+async function loadMyOrders(fetchChats=false){
+  if(!member()){orders=[];renderOrdersList();return;}
+  try{
+    const data=await api('/api/orders');
+    orders=safe(Array.isArray(data.orders)?data.orders:(data||[]))||[];
+    renderOrdersList();
+    if(fetchChats)await Promise.all(orders.map(o=>loadChat(o.id)));
+  }catch(e){
+    if(e.status===401){logoutUser();}
+  }
+}
+
+async function loadChat(orderId){
+  if(!member())return;
+  try{
+    const data=await api('/api/orders/'+encodeURIComponent(orderId)+'/chat');
+    chats[orderId]=safe(Array.isArray(data.messages)?data.messages:(data||[]))||[];
+    paintChat(orderId);
+  }catch(e){}
+}
+function paintChat(orderId){const el=gid('chat-'+orderId);if(!el)return;const list=chats[orderId]||[];el.innerHTML=list.map(m=>`<div class="msg ${m.from=='customer'?'me':'them'}"><b>${m.from=='customer'?'You':'Admin'}:</b> ${m.text}</div>`).join('')||'<p class="small">No messages yet. Ask admin about delivery fee here.</p>';}
+async function sendChat(orderId){const inp=gid('chatIn-'+orderId),txt=inp.value.trim();if(!txt)return;inp.value='';try{await api('/api/orders/'+encodeURIComponent(orderId)+'/chat',{method:'POST',body:JSON.stringify({text:txt})});await loadChat(orderId);}catch(e){alert(e.message||'Could not send message.');}}
+
+async function sendRequest(){
+  if(!member()){needLogin('Register or log in to send a request.');return;}
+  const pr=gid('reqProduct').value.trim(),nm=gid('reqName').value.trim(),ph=gid('reqPhone').value.trim();
+  if(!pr||!ph){alert('Fill product and phone');return;}
+  try{
+    await api('/api/requests',{method:'POST',body:JSON.stringify({product:pr,name:nm,phone:ph})});
+    alert('Request sent to admin!');gid('reqProduct').value='';
+  }catch(e){alert(e.message||'Could not send request.');}
+}
+
+function renderBanners(list){const chat=`<button onclick="window.open(document.getElementById('waBtn').href)">💬 Chat with us</button>`;gid('slides').innerHTML=list.map(b=>{const i={food:1,wears:2,devices:3,groceries:4}[b.link],btn=b.link=='chat'?chat:i?`<button onclick="pick(${i})">Shop ${b.link=='food'?'foodstuffs':b.link}</button>`:`<button onclick="document.getElementById('heading').scrollIntoView({behavior:'smooth',block:'center'})">Shop now</button>`+chat;return `<div class="hero ${b.color=='orange'?'':b.color||''}"${b.img?` style="background:linear-gradient(rgba(0,0,0,.4),rgba(0,0,0,.4)),url(${b.img}) center/cover"`:''}><h1>${b.title||''}</h1><p>${b.text||''}</p>${btn}</div>`;}).join('');gid('slides').style.display=list.length?'':'none';gid('dots').innerHTML=list.length>1?list.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join(''):'';}
+function showAnnPopup(){if(!currentAnn)return;document.getElementById('annPopupContent').innerHTML=currentAnn.map(x=>`${x.img?`<img src="${x.img}">`:''}<div class="popBody">${x.title?`<h2>📢 ${x.title}</h2>`:''}<p style="white-space:pre-line">${x.text}</p></div>`).join('<hr>');document.getElementById('annPopup').style.display='flex';}
+function closeAnnPopup(){document.getElementById('annPopup').style.display='none';}
+addEventListener('pageshow',e=>{if(e.persisted&&onHome())showAnnPopup();});
+
+render();updateCartUI();updateAccount();prefill();syncBootstrap();loadMyOrders(true);
+pollTimer=setInterval(()=>{syncBootstrap();if(member())loadMyOrders(true);},12000);
+
+const sl=document.getElementById('slides'),step=()=>sl.firstElementChild?sl.firstElementChild.offsetWidth:0;
+sl.addEventListener('scroll',()=>{const s=step();if(!s)return;const i=Math.round(sl.scrollLeft/s);document.querySelectorAll('#dots i').forEach((d,k)=>d.classList.toggle('on',k==i));});
+setInterval(()=>{const s=step();if(s&&sl.offsetParent&&sl.children.length>1)sl.scrollTo({left:((Math.round(sl.scrollLeft/s)+1)%sl.children.length)*s,behavior:'smooth'});},4500);
+</script>
+</body>
+</html>

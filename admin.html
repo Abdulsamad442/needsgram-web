@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Needsgram Admin - Private</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet"><style>*{box-sizing:border-box;font-family:'Plus Jakarta Sans',Arial,sans-serif}body{background:#f3f4f6;color:#111;margin:0;padding:0 14px 30px}
+.top{background:#000;margin:0 -14px 14px;padding:10px 16px;display:flex;align-items:center;justify-content:space-between}.logo{height:46px}.top span{font-size:12px;font-weight:800;background:#FF820D;border-radius:20px;padding:5px 12px}
+input,select,textarea{width:100%;padding:12px;margin:6px 0;border-radius:12px;border:1px solid #e5e7eb;font-size:15px}button{width:100%;padding:12px;border:0;border-radius:30px;font-weight:800;cursor:pointer;margin:4px 0}.btn{background:#FF820D;color:#111}.btn2{background:#fff;color:#111;box-shadow:0 1px 6px rgba(0,0,0,.1)}
+#loginBox,.box{background:#fff;border-radius:18px;padding:16px;margin-bottom:12px;box-shadow:0 2px 12px rgba(0,0,0,.07);line-height:1.6}.hidden,#loginBox.hidden{display:none}
+.tab{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.tab button{margin:0;border-radius:16px;padding:10px 4px;font-size:12px}.reddot:empty{display:none}.active{background:#111!important;color:#fff!important}
+.stat{background:linear-gradient(135deg,#111,#333);color:#fff;padding:18px;border-radius:20px;text-align:center;margin-bottom:12px;font-size:13px}.stat b{color:#FF820D}.reddot{background:#d92d20;color:#fff;border-radius:20px;padding:2px 7px;font-size:11px}
+.chatbox{border:1px solid #eee;border-radius:14px;padding:10px;margin-top:10px;background:#fafafa}.msg{padding:8px 12px;border-radius:14px;margin:5px 0;max-width:85%}.me{background:#111;color:#fff;margin-left:auto}.them{background:#eee}.preview{width:100%;max-height:200px;object-fit:cover;border-radius:12px;display:none;margin-top:8px}
+.steps{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}.step{background:#f3f4f6;color:#111}.step:disabled{opacity:.4}.line{display:flex;gap:10px;align-items:center;margin:8px 0}.line img{width:60px;height:60px;border-radius:12px;object-fit:cover}.th{display:inline-block;position:relative;margin:5px}.th img{width:56px;height:56px;border-radius:10px;object-fit:cover}.th button{position:absolute;top:-6px;right:-6px;width:22px;height:22px;padding:0;margin:0;background:#d92d20;color:#fff}.badge2{background:#dcf7e3;color:#0b7a31;font-weight:800;border-radius:6px;font-size:12px;padding:2px 7px}s{color:#9ca3af;margin-right:6px}</style></head>
+<body><div class="top"><img src="logo.jpg" class="logo" alt="Needsgram"><span>ADMIN</span></div>
+<div id="loginBox"><input id="adminEmail" type="email" placeholder="Admin Email"><input id="adminPass" type="password" placeholder="Admin Password"><button class="btn" onclick="adminLogin()">Sign in as admin</button><p id="adminMsg" style="color:#d92d20"></p></div>
+<div id="adminBox" class="hidden"><div class="stat">Registered members<b id="memberCount" style="font-size:28px;display:block">0</b></div>
+<div class="tab"><button class="btn2" onclick="showTab('annTab',this)">📢<br>Announcement</button><button class="btn2" onclick="showTab('prodTab',this)">🛍️<br>Products</button><button class="btn2" onclick="showTab('feeTab',this)">🚚<br>Delivery Fee <span id="feeCount" class="reddot"></span></button><button class="btn2 active" onclick="showTab('ordersTab',this)">📦<br>Orders <span id="msgRedDot" class="reddot" style="display:none">●</span></button><button class="btn2" onclick="showTab('doneTab',this)">✅<br>Completed Orders</button><button class="btn2" onclick="showTab('setTab',this)">⚙️<br>CS &amp; Account</button></div>
+<div id="annTab" class="hidden"><h3>📢 New Announcement</h3><div class="box"><input id="annTitle" placeholder="Title (optional)"><textarea id="annText" rows="4" placeholder="Write your announcement"></textarea><label><b>Picture</b></label><input type="file" id="annFile" accept="image/*" onchange="annPic(this)"><img id="annPreview" class="preview"><button class="btn" onclick="publishAnn()">Publish to Website</button></div><h3>Older announcements</h3><div id="annList"></div><h3>🖼️ Sliding banners</h3><div id="bannerList"></div><div class="box"><b id="bHead">Add a banner</b><textarea id="bTitle" rows="2" placeholder="Headline"></textarea><input id="bText" placeholder="Small text"><label>Button opens</label><select id="bLink"><option value="all">All products</option><option value="food">Foodstuffs</option><option value="wears">Wears</option><option value="devices">Devices</option><option value="groceries">Groceries</option><option value="chat">WhatsApp chat</option></select><label>Colour</label><select id="bColor"><option value="orange">Orange</option><option value="purple">Purple</option><option value="green">Green</option><option value="black">Black</option></select><label>Picture (optional)</label><input type="file" id="bFile" accept="image/*" onchange="bannerPic(this)"><img id="bPrev" class="preview"><button class="btn" id="bSave" onclick="saveBanner()">Publish banner</button><button class="btn2" onclick="resetBanner()">Cancel</button></div></div>
+<div id="prodTab" class="hidden"><h3>🛍️ New Product</h3><div class="box"><label><b>Pictures (up to 5)</b></label><input type="file" accept="image/*" multiple onchange="addPics(this)" id="pFiles"><div id="pThumbs"></div><input id="pName" placeholder="Product name"><textarea id="pDesc" rows="3" placeholder="Description (optional)"></textarea><input id="pOld" type="number" placeholder="Original price (only if discounted)" oninput="preview()"><input id="pPrice" type="number" placeholder="Selling price (customers pay)" oninput="preview()"><p id="discPrev">No discount badge</p><select id="pCat"><option value="food">Foodstuffs</option><option value="wears">Wears</option><option value="devices">Devices</option><option value="groceries">Groceries</option></select><button class="btn" onclick="addProduct()">Release to Needsgram</button></div><h3>Products on Needsgram</h3><div id="adminProducts"></div><h3>🛒 Customer Requests</h3><div id="requests"></div></div>
+<div id="feeTab" class="hidden"><h3>🚚 Waiting for delivery fee</h3><div id="feeList"></div><h3>📋 Fees already sent</h3><div id="feeRec"></div></div>
+<div id="ordersTab"><h3>📦 Orders: <span id="count">0</span></h3><div id="orders"></div><div id="cancelled"></div></div>
+<div id="doneTab" class="hidden"><h3>✅ Completed Orders</h3><div id="done"></div></div>
+<div id="setTab" class="hidden"><h3>📞 Customer Service Number</h3><div class="box">Current: <b id="curService">-</b><input id="setService" placeholder="e.g 0803..."><button class="btn" onclick="saveService()">Publish number</button></div><h3>🏦 Payment Account</h3><div class="box">Current: <b id="curPay">-</b><input id="setBank" placeholder="Bank name"><input id="setAcc" inputmode="numeric" placeholder="Account number"><input id="setAccName" placeholder="Account name"><button class="btn" onclick="savePayment()">Publish account</button></div></div>
+<button class="btn2" onclick="adminLogout()">Logout</button></div>
+<script>
+const API_BASE = 'https://needsgram-api.imamabdulsamad3.workers.dev';
+const TOKEN_KEY = 'ng_admin_token';
+const getToken = () => localStorage.getItem(TOKEN_KEY) || '';
+const setToken = t => t ? localStorage.setItem(TOKEN_KEY, t) : localStorage.removeItem(TOKEN_KEY);
+
+async function api(path, opts = {}) {
+  const headers = { 'Content-Type': 'application/json', ...(opts.headers || {}) };
+  const t = getToken();
+  if (t) headers.Authorization = 'Bearer ' + t;
+  const res = await fetch(API_BASE + path, { ...opts, headers });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw Object.assign(new Error(data.error || data.message || 'Request failed'), { status: res.status, data });
+  return data;
+}
+
+const safe=v=>JSON.parse(JSON.stringify(v??null),(k,x)=>typeof x==='string'?x.replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'):x);
+function paint(id,html){const el=document.getElementById(id),keep={},f=document.activeElement&&document.activeElement.id;el.querySelectorAll('input[id]').forEach(i=>keep[i.id]=i.value);el.innerHTML=html;for(const k in keep){const i=document.getElementById(k);if(i)i.value=keep[k];}if(f){const i=document.getElementById(f);if(i)i.focus();}}
+const $=id=>document.getElementById(id),val=id=>$(id).value.trim(),money=n=>'₦'+Number(n||0).toLocaleString();
+const list=d=>Array.isArray(d)?d:Object.entries(d||{}).filter(([k,v])=>/^[-\w]+$/.test(k)&&v&&typeof v==='object').map(([id,o])=>({id,...o})).reverse();
+
+async function adminLogin(){
+  $('adminMsg').innerText='';
+  try{
+    const data=await api('/api/admin/login',{method:'POST',body:JSON.stringify({email:val('adminEmail'),password:$('adminPass').value})});
+    setToken(data.token||'');
+    $('loginBox').classList.add('hidden');$('adminBox').classList.remove('hidden');
+    loadAll();
+  }catch(e){$('adminMsg').innerText=e.message||'Incorrect email or password.';}
+}
+function adminLogout(){setToken('');location.reload();}
+
+function showTab(id,btn){['annTab','prodTab','feeTab','ordersTab','doneTab','setTab'].forEach(t=>$(t).classList.add('hidden'));$(id).classList.remove('hidden');document.querySelectorAll('.tab button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');}
+const compress=f=>new Promise(r=>{const im=new Image();im.onload=()=>{const k=Math.min(1,800/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);r(c.toDataURL('image/jpeg',.7));};im.onerror=()=>{alert('That picture could not be opened');r('');};im.src=URL.createObjectURL(f);});
+
+let annImg='',pics=[],PRODUCTS={},ORD=[],BANNERS={},bImg='',bEdit=null,chats={},EDIT=null,pollTimer=null;
+async function annPic(i){annImg=i.files[0]?await compress(i.files[0]):'';$('annPreview').src=annImg;$('annPreview').style.display=annImg?'block':'none';}
+async function publishAnn(){const text=val('annText');if(!text){alert('Write your announcement');return;}await api('/api/admin/announcements',{method:'POST',body:JSON.stringify({title:val('annTitle'),text,img:annImg,time:new Date().toLocaleString()})});annImg='';$('annTitle').value=$('annText').value=$('annFile').value='';$('annPreview').style.display='none';await loadAnn();alert('Published to the website');}
+async function delAnn(id){if(!confirm('Delete this announcement from the website?'))return;await api('/api/admin/announcements/'+encodeURIComponent(id),{method:'DELETE'});await loadAnn();}
+
+async function addPics(i){for(const f of [...i.files]){if(pics.length>=5){alert('Maximum is 5 pictures');break;}const d=await compress(f);if(d)pics.push(d);}i.value='';showPics();}
+function showPics(){$('pThumbs').innerHTML=pics.map((p,k)=>`<span class="th"><img src="${p}"><button onclick="pics.splice(${k},1);showPics()">×</button></span>`).join('')+`<p>${pics.length}/5 pictures. The first is the main one.</p>`;}
+async function addProduct(){const name=val('pName'),price=Number(val('pPrice')),old=Number(val('pOld'))||price;if(old<price){alert('Original price must be higher than selling price, or leave it empty');return;}if(!name||!price||!pics.length){alert('Add a name, price and at least 1 picture');return;}await api('/api/admin/products',{method:'POST',body:JSON.stringify({name,desc:val('pDesc'),price,old,cat:$('pCat').value,img:pics[0],extraImages:pics.slice(1),count:pics.length})});['pName','pDesc','pPrice','pOld'].forEach(x=>$(x).value='');pics=[];showPics();preview();await loadProducts();alert('Released to Needsgram');}
+async function removeProduct(id){if(!confirm('Delete this product from the website?'))return;await api('/api/admin/products/'+encodeURIComponent(id),{method:'DELETE'});await loadProducts();}
+
+const S=['Order Processing','Order Getting Ready','Order On Dispatch','Order Delivered'];
+const goods=o=>o.lines?Object.values(o.lines).map(l=>{const p=PRODUCTS[l.id];return `<div class="line"><img src="${p?p.img:l.img}"><span><b>${p?p.name:l.name+' (deleted product)'}</b> × ${l.qty}<br>${money(l.price)} each</span></div>`;}).join(''):`<br><b>${(o.items||[]).join(', ')}</b><br>`;
+const info=o=>`<b>${o.customer} · ${o.phone}</b><br><small>${o.createdAt||''}</small>${goods(o)}📍 ${o.address}, ${o.area}<br>Goods ${money(o.subtotal)} · Delivery ${o.deliveryFee=='calculating'?'waiting':money(o.deliveryFee)}<br><b>Total ${money(o.total)}</b>`;
+const chat=o=>`${o.hasNewCustomerMsg?'<p><span class="reddot">● New message</span></p>':''}<div class="chatbox" id="achat-${o.id}"></div><input id="achatin-${o.id}" placeholder="Reply to customer..."><button class="btn2" onclick="sendAdminChat('${o.id}')">Send Reply</button>`;
+const feeBox=(o,t)=>`<input id="fee-${o.id}" type="number" placeholder="Delivery fee"><button class="btn" onclick="setFee('${o.id}')">${t}</button>`;
+const cancel=o=>`<button class="btn2" style="color:#d92d20" onclick="updateStatus('${o.id}','Cancelled')">Cancel order</button>`;
+const pay=o=>o.paid?'<p>✅ <b>Payment confirmed</b></p>':`<p>${o.paymentClaimed?'🔔 <b>Customer says they have paid. Check your bank.</b>':'💳 <b>Waiting for payment</b>'}</p><button class="btn" style="background:#1a8f3c;color:#fff" onclick="confirmPay('${o.id}')">Payment Received</button>${feeBox(o,'Change delivery fee')}`;
+const orderCard=o=>`<div class="box">${info(o)}${pay(o)}<div class="steps">${S.map(t=>`<button class="${o.status==t?'active':'step'}" ${o.status==t||!o.paid?'disabled':''} onclick="updateStatus('${o.id}','${t}')">${t}</button>`).join('')}</div>${o.paid?'':cancel(o)}${chat(o)}</div>`;
+
+async function loadOrders(){try{const data=await api('/api/admin/orders');ORD=list(safe(data.orders||data));renderOrders();}catch(e){if(e.status===401)adminLogout();}}
+function renderOrders(){const all=ORD||[],wait=o=>o.deliveryFee=='calculating',off=all.filter(o=>o.status=='Cancelled'),done=all.filter(o=>o.status=='Order Delivered'),fee=all.filter(o=>wait(o)&&o.status!='Cancelled'),act=all.filter(o=>!wait(o)&&o.status!='Cancelled'&&o.status!='Order Delivered');
+paint('feeList',fee.map(o=>`<div class="box">${info(o)}${feeBox(o,'Send Delivery Fee')}${cancel(o)}${chat(o)}</div>`).join('')||'<p>No orders waiting</p>');
+paint('feeRec',all.filter(o=>!wait(o)).map(o=>`<div class="box"><b>${o.customer}</b> · ${o.address}, ${o.area}<br>Fee ${money(o.deliveryFee)} · Total ${money(o.total)}<br>${o.status}</div>`).join('')||'<p>No records yet</p>');
+paint('orders',act.map(orderCard).join('')||'<p>No active orders</p>');
+paint('cancelled',off.length?'<h3>❌ Cancelled</h3>'+off.map(o=>`<div class="box">${info(o)}${chat(o)}</div>`).join(''):'');
+paint('done',done.map(o=>`<div class="box">${info(o)}<p>✅ <b>Delivered</b></p>${chat(o)}</div>`).join('')||'<p>No completed orders yet</p>');
+all.forEach(o=>{paintChat(o.id);loadChat(o.id);});$('count').innerText=act.length;$('feeCount').textContent=fee.length||'';$('msgRedDot').style.display=all.some(o=>o.hasNewCustomerMsg||(o.paymentClaimed&&!o.paid))?'inline':'none';}
+
+async function setFee(id){const v=$('fee-'+id).value;if(v===''||Number(v)<0){alert('Enter the fee');return;}await api('/api/admin/orders/'+encodeURIComponent(id)+'/fee',{method:'POST',body:JSON.stringify({deliveryFee:Number(v)})});await loadOrders();}
+async function updateStatus(id,st){if(st=='Cancelled'&&!confirm('Cancel this order?'))return;await api('/api/admin/orders/'+encodeURIComponent(id)+'/status',{method:'POST',body:JSON.stringify({status:st})});await loadOrders();}
+async function confirmPay(id){if(!confirm('Have you seen this money in your bank app?'))return;await api('/api/admin/orders/'+encodeURIComponent(id)+'/confirm-payment',{method:'POST'});await loadOrders();}
+
+function paintChat(id){const el=$('achat-'+id);if(el)el.innerHTML=(chats[id]||[]).map(m=>`<div class="msg ${m.from=='admin'?'me':'them'}">${m.from=='admin'?'You':'Customer'}: ${m.text}</div>`).join('')||'<small>No messages yet</small>';}
+async function loadChat(id){try{const data=await api('/api/admin/orders/'+encodeURIComponent(id)+'/chat');chats[id]=safe(data.messages||data)||[];paintChat(id);}catch(e){}}
+async function sendAdminChat(id){const i=$('achatin-'+id),text=i.value.trim();if(!text)return;i.value='';await api('/api/admin/orders/'+encodeURIComponent(id)+'/chat',{method:'POST',body:JSON.stringify({text})});await loadChat(id);await loadOrders();}
+
+const pct=(o,p)=>o>p&&p>0?Math.round((1-p/o)*100):0;
+function preview(){const d=pct(Number(val('pOld')),Number(val('pPrice')));$('discPrev').innerHTML=d?`Discount badge: <span class="badge2">-${d}%</span>`:'No discount badge';}
+function editPrice(id){EDIT=EDIT===id?null:id;renderProducts();}
+async function savePrice(id){const price=Number($('es-'+id).value),old=Number($('eo-'+id).value)||price;if(!price||price<0){alert('Enter the selling price');return;}if(old<price){alert('Original price must be higher than selling price, or leave it empty');return;}EDIT=null;await api('/api/admin/products/'+encodeURIComponent(id),{method:'PATCH',body:JSON.stringify({price,old})});await loadProducts();alert('Prices updated on the website');}
+function renderProducts(){paint('adminProducts',list(PRODUCTS).map(p=>{const d=pct(p.old,p.price);return `<div class="box"><div class="line"><img src="${p.img}"><span><b>${p.name}</b><br><b>${money(p.price)}</b><br>${d?`<s>${money(p.old)}</s><span class="badge2">-${d}%</span>`:'<small>No discount</small>'}<br><small>${CATS[p.cat]||p.cat} · 📷 ${p.count||1}</small></span></div>${p.desc?`<p>${p.desc}</p>`:''}<button class="btn2" onclick="editPrice('${p.id}')">✏️ Edit prices</button>${EDIT===p.id?`<label>Original price (empty = no discount)</label><input id="eo-${p.id}" type="number" value="${d?p.old:''}"><label>Selling price</label><input id="es-${p.id}" type="number" value="${p.price}"><button class="btn" onclick="savePrice('${p.id}')">Save prices</button>`:''}<button class="btn2" style="color:#d92d20" onclick="removeProduct('${p.id}')">Delete product</button></div>`;}).join('')||'<p>No products yet</p>');}
+async function loadProducts(){try{const data=await api('/api/bootstrap');const arr=Array.isArray(data.products)?data.products:Object.entries(data.products||{}).map(([id,o])=>({id,...o}));PRODUCTS={};arr.forEach(p=>{if(p&&p.id)PRODUCTS[p.id]=safe(p);});renderProducts();renderOrders();}catch(e){}}
+
+const CATS={all:'All products',food:'Foodstuffs',wears:'Wears',devices:'Devices',groceries:'Groceries',chat:'WhatsApp chat'};
+function showBPic(){$('bPrev').src=bImg;$('bPrev').style.display=bImg?'block':'none';}
+async function bannerPic(i){bImg=i.files[0]?await compress(i.files[0]):'';showBPic();}
+function resetBanner(){bEdit=null;bImg='';['bTitle','bText','bFile'].forEach(x=>$(x).value='');showBPic();$('bLink').value='all';$('bColor').value='orange';$('bHead').textContent='Add a banner';$('bSave').textContent='Publish banner';}
+async function saveBanner(){const b={title:val('bTitle'),text:val('bText'),link:$('bLink').value,color:$('bColor').value,img:bImg};if(!b.title&&!b.img){alert('Write a headline or add a picture');return;}if(bEdit)await api('/api/admin/banners/'+encodeURIComponent(bEdit),{method:'PATCH',body:JSON.stringify(b)});else await api('/api/admin/banners',{method:'POST',body:JSON.stringify(b)});resetBanner();await loadAnn();alert('Banner is now on the website');}
+function editBanner(id){const b=BANNERS[id];if(!b)return;bEdit=id;bImg=b.img||'';$('bTitle').value=b.title||'';$('bText').value=b.text||'';$('bLink').value=b.link||'all';$('bColor').value=b.color||'orange';showBPic();$('bHead').textContent='Change banner';$('bSave').textContent='Save changes';$('bHead').scrollIntoView({behavior:'smooth'});}
+async function removeBanner(id){if(!confirm('Remove this banner from the website?'))return;await api('/api/admin/banners/'+encodeURIComponent(id),{method:'DELETE'});resetBanner();await loadAnn();}
+
+async function loadAnn(){
+  try{
+    const data=await api('/api/bootstrap');
+    const banners=Array.isArray(data.banners)?data.banners:Object.entries(data.banners||{}).map(([id,b])=>({id,...b}));
+    BANNERS={};banners.forEach(b=>{if(b&&b.id)BANNERS[b.id]=safe(b);});
+    $('bannerList').innerHTML=banners.map(b=>`<div class="box">${b.img?`<img src="${b.img}" style="width:100%;height:90px;object-fit:cover;border-radius:12px">`:''}<b style="white-space:pre-line">${b.title||'Picture banner'}</b><br><small>${b.text||''}<br>Button opens: ${CATS[b.link]||''}</small><button class="btn2" onclick="editBanner('${b.id}')">✏️ Change</button><button class="btn2" style="color:#d92d20" onclick="removeBanner('${b.id}')">Remove</button></div>`).join('')||'<p>No banners on the website.</p>';
+    const anns=list(safe(data.announcements||[]));
+    $('annList').innerHTML=anns.map(x=>`<div class="box">${x.img?`<img src="${x.img}" style="width:100%;border-radius:12px">`:''}<b>${x.title||''}</b><p style="white-space:pre-line">${x.text}</p><small>${x.time||''}</small><button class="btn2" style="color:#d92d20" onclick="delAnn('${x.id}')">Delete announcement</button></div>`).join('')||'<p>No announcements yet</p>';
+  }catch(e){}
+}
+
+async function loadRequests(){try{const data=await api('/api/admin/requests');$('requests').innerHTML=list(safe(data.requests||data)).map(r=>`<div class="box"><b>${r.product}</b><br>${r.name||''} · ${r.phone||''}<br>${r.time||''}</div>`).join('')||'<p>No requests</p>';}catch(e){}}
+async function loadSettings(){
+  try{
+    const data=await api('/api/admin/settings');
+    const p=data.payment||{};
+    $('setBank').value=p.bank||'';$('setAcc').value=p.acc||'';$('setAccName').value=p.name||'';
+    $('curPay').innerText=p.acc?`${p.bank} · ${p.acc} · ${p.name}`:'Not set';
+    const n=data.serviceNumber||'';
+    $('setService').value=n;$('curService').innerText=n||'Not set';
+    if(typeof data.memberCount==='number')$('memberCount').innerText=data.memberCount;
+  }catch(e){}
+}
+async function savePayment(){const bank=val('setBank'),acc=val('setAcc'),name=val('setAccName');if(!bank||!acc||!name){alert('Fill bank, account number and name');return;}await api('/api/admin/settings/payment',{method:'PUT',body:JSON.stringify({bank,acc,name})});await loadSettings();alert('Saved. Unpaid orders now show these bank details.');}
+async function saveService(){const n=val('setService');if(!n){alert('Enter the number');return;}await api('/api/admin/settings/service-number',{method:'PUT',body:JSON.stringify({serviceNumber:n})});await loadSettings();alert('Saved. The website now uses this number.');}
+
+function loadAll(){
+  loadAnn();loadProducts();loadOrders();loadRequests();loadSettings();
+  if(!pollTimer)pollTimer=setInterval(()=>{if(getToken()){loadOrders();loadRequests();loadSettings();}},15000);
+}
+let LOCK=false;const locked=fn=>async()=>{if(LOCK)return;LOCK=true;try{await fn();}catch(e){alert(e.message||'Could not save. Check your internet and try again.');}finally{LOCK=false;}};
+addProduct=locked(addProduct);publishAnn=locked(publishAnn);saveBanner=locked(saveBanner);
+
+if(getToken()){$('loginBox').classList.add('hidden');$('adminBox').classList.remove('hidden');loadAll();}
+</script>
+</body>
+</html>
